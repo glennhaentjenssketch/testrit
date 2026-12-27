@@ -1,5 +1,5 @@
 // Bewaart de app zelf, en de stukken kaart die je bekeken hebt. Haalt niets vooraf op.
-const APP='testrit-2',MAP='kaart-1',MAX=9000,KEEP=14*864e5;
+const APP='testrit-3',MAP='kaart-1',MAX=9000,KEEP=14*864e5;
 const FILES=['./','index.html','app.css','app.js','geo.js','manifest.webmanifest','icon-192.png','icon-512.png','lib/maplibre-gl.js','lib/maplibre-gl.css','lib/zilla-slab-latin-700-normal.woff2','lib/work-sans-latin-400-normal.woff2','lib/work-sans-latin-600-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(APP).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==APP&&x!==MAP).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

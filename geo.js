@@ -13,9 +13,11 @@ function match(t,p,last){const scan=(lo,hi)=>{let b=null;for(let i=0;i<t.pts.len
  const g=scan(-1,Infinity);if(!g)return null;
  if(last==null){for(let i=0;i<t.pts.length-1;i++){if(t.brk[i+1])continue;const s=seg(t,i,p);if(s.d<=g.d+15)return s}}
  return g}
+// Rijdt iemand de route vooruit (1) of omgekeerd (-1)? 0 als dat niet duidelijk is. Ligt heen en terug op dezelfde weg, dan telt vooruit.
+function richting(t,a,p){const b=bearing(a,p);let om=null,ja=false;for(let i=0;i<t.pts.length-1;i++){if(t.brk[i+1]||t.cum[i+1]-t.cum[i]<1)continue;const s=seg(t,i,p);if(s.d>30)continue;const h=Math.abs((bearing(t.pts[i],t.pts[i+1])-b+540)%360-180);if(h<50)ja=true;else if(h>130&&(!om||s.d<om.d))om=s}return ja?{r:1}:om?{r:-1,k:om.k}:{r:0}}
 function at(t,k){k=Math.max(0,Math.min(t.len,k));let lo=0,hi=t.cum.length-1;while(lo<hi){const m=(lo+hi)>>1;t.cum[m]<k?lo=m+1:hi=m}const i=Math.max(1,lo),a=t.pts[i-1],b=t.pts[i],w=t.cum[i]-t.cum[i-1],u=w?(k-t.cum[i-1])/w:0;return[a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1])]}
 function parse(xml,Parser){const d=new Parser().parseFromString(xml,'text/xml'),els=(n,e=d)=>[...e.getElementsByTagNameNS('*',n)],pt=n=>[+n.getAttribute('lat'),+n.getAttribute('lon')],good=p=>isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180;
  let s=els('trkseg').map(x=>els('trkpt',x).map(pt).filter(good)).filter(x=>x.length>1);if(!s.length)s=els('rte').map(x=>els('rtept',x).map(pt).filter(good)).filter(x=>x.length>1);
  const nm=els('trk').concat(els('rte'),els('metadata')).map(x=>[...x.children].find(c=>c.localName==='name')?.textContent.trim()).find(Boolean);const w=els('wpt').find(x=>[...x.children].some(c=>c.localName==='type'&&c.textContent.trim()==='hulpvraag')),h=w?pt(w):null;return s.length?{name:nm||'',segs:s,help:h&&good(h)?h:null}:null}
-root.Geo={dist,bearing,wind,track,match,at,parse};
+root.Geo={richting,dist,bearing,wind,track,match,at,parse};
 })(typeof window==='undefined'?globalThis:window);

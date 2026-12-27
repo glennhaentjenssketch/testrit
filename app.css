@@ -20,7 +20,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 h1,.big{font-family:Zilla,Georgia,serif;font-weight:700;line-height:1.05;margin:0}h1{font-size:29px}h2{font:700 21px/1.2 Zilla,Georgia,serif;margin:20px 0 8px}p{margin:8px 0}
 .sm{font-size:14px;color:var(--mut)}.no{color:var(--no);font-weight:600}.ok{color:var(--ok);font-weight:600}
 .btn{display:block;width:100%;min-height:60px;margin-top:10px;border:2px solid var(--olive);border-radius:32px;background:none;font-weight:600;font-size:18px}
-.btn.p{background:var(--olive);color:#fff}.btn.c{background:var(--cop);border-color:var(--cop);color:#fff}.link{border:0;background:none;color:var(--cop);font-weight:600;min-height:48px;padding:0}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.btn.p,a.btn.p{background:var(--olive);color:#fff}.btn.c{background:var(--cop);border-color:var(--cop);color:#fff}.link{border:0;background:none;color:var(--cop);font-weight:600;min-height:48px;padding:0}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fig>div{background:var(--tint);border-radius:18px;padding:12px 16px}.fig .big{font-size:42px;font-variant-numeric:lining-nums tabular-nums}.fig .sm{font-size:16px}
 .st{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 2px 0;font-size:15px}
@@ -28,3 +29,7 @@ dl{margin:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto}dt,dd{mar
 ol{padding-left:22px;margin:8px 0}li{margin:6px 0}
 .me{width:30px;height:30px}.me svg{display:block;width:30px;height:30px;filter:drop-shadow(0 1px 3px #0007)}
 @media(orientation:landscape) and (max-height:560px){body{flex-direction:row}#map{height:100%}#sheet{margin:0;border-radius:0;max-height:100vh;width:46%;align-self:stretch}#top{right:calc(46% + 10px)}#mid{right:calc(46% + 12px)}}
+.tst{border-top:1px solid var(--line);padding:10px 0}.tst p{margin:0}.tst .btn{font-size:16px;min-height:54px;margin-top:8px;line-height:1.2;padding:6px 10px}.btn[aria-pressed=true]{background:var(--olive);color:#fff}
+/* zonstand: zwart op wit, groter en dikker, geen grijs */
+.zon{--ink:#000;--mut:#000;--olive:#000;--cop:#000;--tint:#fff;--line:#000;--ok:#000;--no:#8a0000;font-weight:600}
+.zon #sheet{background:#fff;border-top:4px solid #000}.zon .fig>div{border:3px solid #000}.zon .fig .big{font-size:54px}.zon .sm,.zon #top small,.zon .st{font-size:18px;font-weight:600}.zon #top{font-size:26px;border:3px solid #fff}.zon #top.help{background:#fff;color:#000;border:5px solid #000}.zon .btn{font-size:20px;border-width:3px}
