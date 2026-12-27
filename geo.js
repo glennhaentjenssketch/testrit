@@ -16,6 +16,6 @@ function match(t,p,last){const scan=(lo,hi)=>{let b=null;for(let i=0;i<t.pts.len
 function at(t,k){k=Math.max(0,Math.min(t.len,k));let lo=0,hi=t.cum.length-1;while(lo<hi){const m=(lo+hi)>>1;t.cum[m]<k?lo=m+1:hi=m}const i=Math.max(1,lo),a=t.pts[i-1],b=t.pts[i],w=t.cum[i]-t.cum[i-1],u=w?(k-t.cum[i-1])/w:0;return[a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1])]}
 function parse(xml,Parser){const d=new Parser().parseFromString(xml,'text/xml'),els=(n,e=d)=>[...e.getElementsByTagNameNS('*',n)],pt=n=>[+n.getAttribute('lat'),+n.getAttribute('lon')],good=p=>isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180;
  let s=els('trkseg').map(x=>els('trkpt',x).map(pt).filter(good)).filter(x=>x.length>1);if(!s.length)s=els('rte').map(x=>els('rtept',x).map(pt).filter(good)).filter(x=>x.length>1);
- const nm=els('trk').concat(els('rte'),els('metadata')).map(x=>[...x.children].find(c=>c.localName==='name')?.textContent.trim()).find(Boolean);return s.length?{name:nm||'',segs:s}:null}
+ const nm=els('trk').concat(els('rte'),els('metadata')).map(x=>[...x.children].find(c=>c.localName==='name')?.textContent.trim()).find(Boolean);const w=els('wpt').find(x=>[...x.children].some(c=>c.localName==='type'&&c.textContent.trim()==='hulpvraag')),h=w?pt(w):null;return s.length?{name:nm||'',segs:s,help:h&&good(h)?h:null}:null}
 root.Geo={dist,bearing,wind,track,match,at,parse};
 })(typeof window==='undefined'?globalThis:window);
